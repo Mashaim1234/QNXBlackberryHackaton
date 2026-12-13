@@ -2,6 +2,8 @@
 
 **A QNX command firewall for a simulated autonomous mobile robot.** ChronoGuard X evaluates each motion request for authenticity, freshness, and current machine conditions. A separate supervisor process owns the simulated actuator and stops motion when its authorization expires or a hazard appears.
 
+[GitHub repository](https://github.com/Mashaim1234/QNXBlackberryHackaton) · [YouTube demo](https://youtu.be/6MTcuxIlZj0) · [Project report (PDF)](ChronoGuard-X-Project-Report.pdf)
+
 ![ChronoGuard X architecture. The producer sends signed commands through QNX IPC to the supervisor, which gates motion using command policy and machine telemetry.](docs/assets/architecture.svg)
 
 ## Run on QNX 8.0
@@ -9,6 +11,8 @@
 The project was cross-compiled on an x86-64 Ubuntu host with **QNX SDP 8.0**, **`q++ -Vgcc_ntox86_64`**, C++17, and OpenSSL 3 `libcrypto`. The compiled program ran on **QNX OS 8.0 x86-64 in QEMU**. Get the SDP and QNX guest image tooling through QNX Everywhere. [QNX Everywhere](https://qnx.software/en/developers/get-started/qnx-everywhere) · [QNX image generator](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html)
 
 From the root of this repository on Ubuntu, install the host tools if needed, source the installed SDP, and build. Adjust the SDP path to match your installation.
+
+Clone with `git clone https://github.com/Mashaim1234/QNXBlackberryHackaton.git`.
 
 ```bash
 sudo apt install make qemu-system-x86 qemu-utils openssh-client
@@ -40,6 +44,16 @@ The showcase prints the benchmark, then starts the live terminal console with a 
 
 Use `--ipc-live` for the live console alone, or `--ipc-benchmark` for the benchmark alone. Running the binary with no arguments runs the 19 scenarios.
 
+## Browser dashboard
+
+After building the QNX application, start the local dashboard from the repository root.
+
+```bash
+python3 dashboard/serve.py ./chronoguard-x/chronoguard-x
+```
+
+Open **http://127.0.0.1:8765** in the Ubuntu browser. The dashboard boots the QNX target and uses the QEMU serial console to display the supervisor's decisions, robot state, and watchdog interventions. [Live dashboard capture](docs/assets/dashboard-live.png)
+
 ## Benchmark results
 
 On QNX 8.0 in QEMU, the benchmark completed 401 decisions and ended at `0 mm/s`. It accepted 100 moves and a final stop, and rejected 100 attempts of each of three kinds.
@@ -62,4 +76,6 @@ The prototype uses simulated sensors and motion. The producer emulates commands 
 - [Devpost project description](docs/DEVPOST.md)
 - [Software requirements specification](docs/SRS.md)
 - [Submission checklist and video outline](docs/SUBMISSION.md)
+- [Use-case diagram](docs/assets/use-cases.svg), [activity diagram](docs/assets/activity.svg), and [watchdog timeline](docs/assets/watchdog-timeline.svg)
+- [Detailed repository component diagram](docs/assets/repository-component-diagram.png)
 - [MIT License](LICENSE) for this project's source and documentation. QNX SDP, QNX OS, OpenSSL and QEMU are separate dependencies under their own terms.

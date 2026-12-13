@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChronoGuard X · QNX Dashboard</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #101a21;
+      --panel: #17252e;
+      --line: #344650;
+      --text: #edf5f7;
+      --muted: #adc4cd;
+      --mint: #9deccd;
+      --warm: #ffc58d;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--text); }
+    main { max-width: 1200px; margin: 0 auto; padding: 48px 28px 32px; }
+    header { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.055em; }
+    h2 { margin: 0 0 16px; font-size: 1rem; font-weight: 700; }
+    p { margin: 0; }
+    header p { color: var(--muted); margin-top: 5px; }
+    .connection { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: .9rem; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--warm); }
+    [data-phase="ready"] .dot { background: var(--mint); }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(265px, 1fr); gap: 16px; }
+    section { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 20px; }
+    .stage { position: relative; min-height: 216px; display: grid; align-items: center; overflow: hidden; isolation: isolate;
+      background: repeating-linear-gradient(0deg, transparent 0 23px, #29404a 24px),
+                  repeating-linear-gradient(90deg, #14232b 0 23px, #29404a 24px);
+      border: 1px solid var(--line); border-radius: 9px; }
+    .road { position: absolute; inset: 26% 0; background: #253842; border-block: 1px solid #50717c; z-index: -1; }
+    .road::after { content: ""; position: absolute; top: 50%; left: 0; width: 110%; height: 3px;
+      background: repeating-linear-gradient(90deg, #8da6ac 0 20px, transparent 20px 52px); }
+    .stage[data-moving="true"] .road::after { animation: roll .35s linear infinite; }
+    @keyframes roll { to { transform: translateX(-52px); } }
+    .robot { position: absolute; left: 23%; width: 94px; height: 46px; padding: 8px 10px;
+      display: flex; align-items: center; border-radius: 12px 20px 20px 12px;
+      background: #9deccd; box-shadow: inset 0 0 0 3px #68b69f, 0 3px 8px #101b21; color: #0d2520; }
+    .robot::before, .robot::after { content: ""; position: absolute; left: 10px; width: 54px; height: 6px;
+      border-inline: 14px solid #151d21; }
+    .robot::before { top: -5px; } .robot::after { bottom: -5px; }
+    .cab { width: 34px; height: 22px; margin-left: 25px; border-radius: 5px 10px 10px 5px;
+      background: #24454a; border: 2px solid #36786e; }
+    .obstacle { position: absolute; left: 70%; justify-self: start; width: 36px; height: 48px; border-radius: 4px;
+      background: repeating-linear-gradient(-52deg, #ffbb79 0 8px, #5b3427 8px 16px);
+      border: 2px solid #ffc58d; opacity: 0; transition: opacity .1s; }
+    .stage[data-blocked="true"] .obstacle { opacity: 1; }
+    .telemetry { display: grid; grid-template-columns: 1fr 1fr; margin: 18px 0 0; gap: 12px; }
+    .telemetry div { border-left: 2px solid var(--line); padding: 0 12px; min-width: 0; }
+    dt, .pid { color: var(--muted); font-size: .84rem; }
+    dd { margin: 5px 0 0; font-size: 1.4rem; font-weight: 700; }
+    .watchdog { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; color: var(--muted); }
+    .watchdog strong { color: var(--text); font-weight: 650; }
+    .right { display: grid; gap: 16px; align-content: start; }
+    form, .buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    label { flex: 1 1 100%; font-size: .9rem; color: var(--muted); }
+    input, button { font: inherit; border-radius: 7px; border: 1px solid var(--line); padding: 8px 12px; }
+    input { background: #11202a; color: var(--text); width: 9ch; }
+    button { cursor: pointer; background: #243943; color: var(--text); font-weight: 650; }
+    button.primary { background: var(--mint); color: #102820; border-color: transparent; }
+    button:disabled, input:disabled { opacity: .47; cursor: default; }
+    :focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+    .hint { color: var(--muted); font-size: .84rem; line-height: 1.45; }
+    .error { color: var(--warm); margin-top: 9px; font-size: .9rem; }
+    .history { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; font-size: .9rem; }
+    .history li { color: var(--muted); line-height: 1.45; }
+    .history .accepted { color: var(--mint); }
+    .history .rejected { color: var(--warm); }
+    .timing { font: .84rem/1.6 ui-monospace, monospace; color: var(--muted); white-space: pre-wrap; margin: 12px 0 0; }
+    .pid { margin-top: 16px; }
+    [hidden] { display: none; }
+    @media (max-width: 750px) { main { padding: 26px 15px; } .grid { grid-template-columns: 1fr; } header { align-items: start; flex-direction: column; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>ChronoGuard X</h1><p>QNX 8.0 in QEMU · Simulated mobile robot</p></div>
+      <p class="connection" id="connection" data-phase="booting"><span class="dot" aria-hidden="true"></span><span id="connection-text" role="status">Starting QNX in QEMU</span></p>
+    </header>
+    <div class="grid">
+      <section>
+        <h2>Robot telemetry</h2>
+        <div class="stage" id="stage" aria-hidden="true">
+          <div class="road"></div><div class="robot"><span class="cab"></span></div><div class="obstacle"></div>
+        </div>
+        <dl class="telemetry">
+          <div><dt>Simulated speed</dt><dd id="speed">—</dd></div>
+          <div><dt>Path</dt><dd id="path">—</dd></div>
+        </dl>
+        <p class="watchdog">Last watchdog stop <strong id="watchdog">—</strong></p>
+        <p class="pid" id="pid" hidden></p>
+      </section>
+      <div class="right">
+        <section>
+          <h2>Send a command</h2>
+          <form id="move-form">
+            <label for="move-speed">Requested speed (mm/s)</label>
+            <input id="move-speed" type="number" value="500" min="1" max="4294967295" step="1" required disabled>
+            <button class="primary" type="submit" disabled>Move</button>
+            <button type="button" data-command="stop" disabled>Stop</button>
+          </form>
+          <div class="buttons">
+            <button type="button" data-command="tamper" disabled>Tamper</button>
+            <button type="button" data-command="expire" disabled>Expire</button>
+            <button type="button" data-command="replay" disabled>Replay</button>
+            <button type="button" data-command="timing" disabled>Timing</button>
+          </div>
+          <p class="hint">A simulated obstacle crosses the path during the first accepted move.</p>
+          <p class="error" id="error" role="alert" hidden></p>
+        </section>
+        <section>
+          <h2>Supervisor activity</h2>
+          <ul class="history" id="history" aria-live="polite"><li>Command replies will appear here.</li></ul>
+          <pre class="timing" id="timing" hidden></pre>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script>
+    const byId = (id) => document.getElementById(id);
+    const controls = [...document.querySelectorAll("button"), byId("move-speed")];
+    const state = { ready: false, busy: false, hasReplies: false };
+
+    function setControls() {
+      controls.forEach((control) => { control.disabled = !state.ready || state.busy; });
+    }
+
+    function showError(message) {
+      const error = byId("error");
+      error.textContent = message;
+      error.hidden = !message;
+    }
+
+    async function request(url, options) {
+      const response = await fetch(url, options);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      return data;
+    }
+
+    function showStatus(live) {
+      state.ready = live.phase === "ready";
+      byId("connection").dataset.phase = live.phase;
+      byId("connection-text").textContent = state.ready ? "QNX supervisor connected" : live.message;
+      byId("stage").dataset.moving = state.ready && live.speed > 0;
+      byId("stage").dataset.blocked = state.ready && live.path === "blocked";
+      if (state.ready) {
+        byId("speed").textContent = live.speed + " mm/s";
+        byId("path").textContent = live.path === "blocked" ? "Obstacle" : "Clear";
+        byId("watchdog").textContent = live.watchdog === "none" ? "None yet" : live.watchdog;
+        if (live.supervisor && live.producer) {
+          byId("pid").textContent = "Supervisor PID " + live.supervisor + " · Producer PID " + live.producer;
+          byId("pid").hidden = false;
+        }
+      } else {
+        ["speed", "path", "watchdog"].forEach((id) => { byId(id).textContent = "—"; });
+        byId("pid").hidden = true;
+      }
+      setControls();
+    }
+
+    async function poll() {
+      try {
+        if (!state.busy) showStatus(await request("/status"));
+      } catch (error) {
+        showStatus({ phase: "closed", message: error.message || "Dashboard connection closed" });
+      } finally {
+        setTimeout(poll, state.ready ? 100 : 800);
+      }
+    }
+
+    async function send(command) {
+      if (!state.ready || state.busy) return;
+      state.busy = true;
+      setControls();
+      showError("");
+      try {
+        const reply = await request("/command", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ command }),
+        });
+        if (reply.timing) {
+          byId("timing").textContent = reply.timing.join("\n");
+          byId("timing").hidden = false;
+        } else {
+          const list = byId("history");
+          if (!state.hasReplies && reply.decisions.length) {
+            list.replaceChildren();
+            state.hasReplies = true;
+          }
+          reply.decisions.forEach((decision) => {
+            const item = document.createElement("li");
+            item.className = decision.reason === "accepted" ? "accepted" : "rejected";
+            item.textContent = "#" + decision.sequence + " · " + command + " · " + decision.reason;
+            list.prepend(item);
+          });
+          while (list.childElementCount > 8) list.lastElementChild.remove();
+        }
+      } catch (error) {
+        showError(error.message);
+      } finally {
+        state.busy = false;
+        setControls();
+      }
+    }
+
+    byId("move-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      send("move " + byId("move-speed").valueAsNumber);
+    });
+    document.querySelectorAll("[data-command]").forEach((button) => {
+      button.addEventListener("click", () => send(button.dataset.command));
+    });
+    poll();
+  </script>
+</body>
+</html>

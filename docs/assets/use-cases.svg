@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="510" viewBox="0 0 880 510" role="img" aria-labelledby="title desc">
+  <title id="title">ChronoGuard X supervisor use cases</title>
+  <desc id="desc">A command producer submits commands that the supervisor validates and applies conditionally. A demo operator exercises scenarios and inspects the outputs. The machine simulator supplies telemetry and receives accepted actuation or watchdog stops.</desc>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#417369" stroke-width="1.4"/></marker></defs>
+  <rect x="161" y="47" width="558" height="409" rx="14" fill="#f3f8f7" stroke="#a9c1bd"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#132b39" text-anchor="middle">
+    <text x="440" y="76" font-size="17" font-weight="700">ChronoGuard X supervisor services</text>
+    <g fill="none" stroke="#617e84" stroke-width="2">
+      <path d="M106 136h114 M106 331h114 M106 317L222 243 M775 318h-51 M775 330L687 400"/>
+    </g>
+    <g fill="none" stroke="#417369" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)">
+      <path d="M420 137h81"/>
+      <path d="M599 267v31"/>
+      <path d="M605 359v13"/>
+    </g>
+    <g fill="#fff" stroke="#75a99e" stroke-width="1.8">
+      <ellipse cx="321" cy="137" rx="100" ry="34"/><ellipse cx="599" cy="137" rx="97" ry="34"/>
+      <ellipse cx="321" cy="233" rx="100" ry="34"/><ellipse cx="599" cy="233" rx="97" ry="34"/>
+      <ellipse cx="321" cy="331" rx="100" ry="34"/><ellipse cx="599" cy="331" rx="123" ry="31"/>
+      <ellipse cx="605" cy="401" rx="81" ry="27"/>
+    </g>
+    <g font-size="15" font-weight="600">
+      <text x="321" y="133">Submit signed<tspan x="321" dy="18">motion or stop command</tspan></text>
+      <text x="599" y="133">Validate command<tspan x="599" dy="18">and return a decision</tspan></text>
+      <text x="321" y="229">Run tamper, expiry,<tspan x="321" dy="18">and replay scenarios</tspan></text>
+      <text x="599" y="229">Check active lease<tspan x="599" dy="18">and safety conditions</tspan></text>
+      <text x="321" y="327">Inspect state<tspan x="321" dy="18">and timing</tspan></text>
+      <text x="599" y="327">Read machine state<tspan x="599" dy="18">and enforce stop if unsafe</tspan></text>
+      <text x="605" y="406">Set simulated speed</text>
+    </g>
+    <text x="462" y="123" font-size="12" fill="#417369">«include»</text>
+    <g fill="none" stroke="#264957" stroke-width="2.3" stroke-linecap="round">
+      <circle cx="77" cy="101" r="10"/><path d="M77 111v28m-20-19h40m-20 19-15 23m15-23 15 23"/>
+      <circle cx="77" cy="291" r="10"/><path d="M77 301v28m-20-19h40m-20 19-15 23m15-23 15 23"/>
+      <circle cx="801" cy="286" r="10"/><path d="M801 296v28m-20-19h40m-20 19-15 23m15-23 15 23"/>
+    </g>
+    <g font-size="14" font-weight="700">
+      <text x="77" y="184">Command<tspan x="77" dy="17">producer</tspan></text>
+      <text x="77" y="375">Demo operator</text>
+      <text x="801" y="369">Machine<tspan x="801" dy="17">simulator</tspan></text>
+    </g>
+    <text x="440" y="485" font-size="14" fill="#526a73">The demo operator uses the command producer or the browser dashboard to exercise the supervisor.</text>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="262" viewBox="0 0 880 262" role="img" aria-labelledby="title desc">
+  <title id="title">Configured watchdog demonstration timeline</title>
+  <desc id="desc">The simulated obstacle appears 200 milliseconds after first motion and clears at 1400 milliseconds. A separate motion command has a 500 millisecond lease from issuance. These are configuration offsets rather than measured stop latencies.</desc>
+  <rect width="880" height="262" rx="12" fill="#f3f7f8"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#152d3c">
+    <text x="27" y="34" font-size="19" font-weight="700">Configured demo offsets</text>
+    <text x="27" y="80" font-size="16" font-weight="650">Obstacle scenario</text>
+    <text x="27" y="103" font-size="13" fill="#526a73">From first accepted motion</text>
+    <path d="M270 105h570" stroke="#9eb2b9" stroke-width="2"/>
+    <path d="M346 105h456" stroke="#ab6025" stroke-width="10" stroke-linecap="round"/>
+    <g fill="#152d3c"><circle cx="270" cy="105" r="5"/><circle cx="346" cy="105" r="5"/><circle cx="802" cy="105" r="5"/></g>
+    <g font-size="13"><text x="270" y="130" text-anchor="middle">0 ms</text><text x="346" y="87" text-anchor="middle">200 ms</text><text x="802" y="87" text-anchor="middle">1,400 ms</text></g>
+    <text x="565" y="127" text-anchor="middle" font-size="13" fill="#804719">Path blocked in simulation</text>
+    <text x="27" y="175" font-size="16" font-weight="650">Lease scenario</text>
+    <text x="27" y="198" font-size="13" fill="#526a73">From command issuance</text>
+    <path d="M270 201h570" stroke="#9eb2b9" stroke-width="2"/>
+    <path d="M270 201h190" stroke="#167b69" stroke-width="10" stroke-linecap="round"/>
+    <g fill="#152d3c"><circle cx="270" cy="201" r="5"/><circle cx="460" cy="201" r="5"/></g>
+    <text x="270" y="227" text-anchor="middle" font-size="13">0 ms</text>
+    <text x="460" y="183" text-anchor="middle" font-size="13">500 ms</text>
+    <text x="470" y="227" font-size="13" fill="#176556">Motion lease expires</text>
+  </g>
+</svg>

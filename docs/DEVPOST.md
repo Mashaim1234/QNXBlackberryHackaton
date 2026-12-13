@@ -6,6 +6,9 @@ A QNX command firewall that checks who sent a robot command, whether it arrived 
 | --- | --- |
 | Category | Robotics & Medical |
 | Built with | C++17, QNX SDP 8.0, QNX OS 8.0, QNX native IPC, OpenSSL 3, QEMU |
+| Source repository | [ChronoGuard X on GitHub](https://github.com/Mashaim1234/QNXBlackberryHackaton) |
+| Git clone URL | `https://github.com/Mashaim1234/QNXBlackberryHackaton.git` |
+| Demonstration video | [ChronoGuard X on YouTube](https://youtu.be/6MTcuxIlZj0) |
 
 ## Problem
 

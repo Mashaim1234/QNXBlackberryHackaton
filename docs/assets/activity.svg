@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="625" viewBox="0 0 880 625" role="img" aria-labelledby="title desc">
+  <title id="title">Command and watchdog activity diagram</title>
+  <desc id="desc">Command handling validates the framed request, tag, session, age, sequence, action, timing budget and machine state before committing. An independent receive timeout or dispatch check evaluates the active lease and stops on expiry or unsafe conditions.</desc>
+  <defs><marker id="arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 9 4.5 0 9z" fill="#47646c"/></marker></defs>
+  <rect x="15" y="13" width="511" height="590" rx="15" fill="#f1f7f6" stroke="#bacfca"/>
+  <rect x="542" y="13" width="323" height="590" rx="15" fill="#f6f8fa" stroke="#ccd9df"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#142c3b" text-anchor="middle">
+    <text x="270" y="43" font-size="19" font-weight="700">Command received</text>
+    <text x="704" y="43" font-size="19" font-weight="700">Watchdog check</text>
+    <g fill="none" stroke="#47646c" stroke-width="1.8" marker-end="url(#arrow)">
+      <path d="M208 70v16 M208 129v18 M208 238v24 M208 353v24 M208 468v23 M208 538v14"/>
+      <path d="M323 194h99v45 M323 308h99v-22 M323 422h136V286"/>
+      <path d="M704 70v16 M704 129v45 M704 273v34 M704 415v26 M704 503v49"/>
+      <path d="M814 224h27v345H722 M814 361h27v208H722"/>
+    </g>
+    <g fill="#244955"><circle cx="208" cy="62" r="8"/><circle cx="704" cy="62" r="8"/></g>
+    <g fill="#fff" stroke="#93b6ae" stroke-width="1.5">
+      <rect x="77" y="88" width="262" height="41" rx="7"/>
+      <path d="M208 147l115 47-115 44-115-44z M208 262l115 46-115 45-115-45z M208 377l115 45-115 46-115-46z"/>
+      <rect x="77" y="493" width="262" height="45" rx="7"/>
+      <rect x="360" y="241" width="126" height="43" rx="7" fill="#fff3e4" stroke="#d6a371"/>
+    </g>
+    <g fill="#fff" stroke="#a4bac5" stroke-width="1.5">
+      <rect x="570" y="88" width="268" height="41" rx="7"/>
+      <path d="M704 174l110 50-110 49-110-49z M704 307l110 54-110 54-110-54z"/>
+      <rect x="590" y="443" width="228" height="60" rx="7" fill="#dff2eb" stroke="#83baa9"/>
+    </g>
+    <g font-size="16" font-weight="600">
+      <text x="208" y="113">Receive and decode packet</text>
+      <text x="208" y="190">Valid tag and<tspan x="208" dy="18">current session?</tspan></text>
+      <text x="208" y="304">Fresh command and<tspan x="208" dy="18">in-order sequence?</tspan></text>
+      <text x="208" y="418">Action, timing and<tspan x="208" dy="18">motion checks pass?</tspan></text>
+      <text x="208" y="511">Apply speed or stop<tspan x="208" dy="18">and reply with decision</tspan></text>
+      <text x="423" y="259">Reject and<tspan x="423" dy="17">reply with reason</tspan></text>
+      <text x="704" y="113">Receive timeout or dispatch</text>
+      <text x="704" y="228">Active motion lease?</text>
+      <text x="704" y="357">Lease expired<tspan x="704" dy="19">or state unsafe?</tspan></text>
+      <text x="704" y="466">Set speed to zero<tspan x="704" dy="20">and clear lease</tspan></text>
+    </g>
+    <g font-size="12" fill="#42656a">
+      <text x="222" y="252">Yes</text><text x="222" y="366">Yes</text><text x="222" y="483">Yes</text>
+      <text x="345" y="186">No</text><text x="345" y="302">No</text><text x="345" y="415">No</text>
+      <text x="719" y="294">Yes</text><text x="719" y="432">Yes</text>
+      <text x="829" y="213">No</text><text x="829" y="350">No</text>
+    </g>
+    <g fill="#244955" stroke="#244955" stroke-width="2">
+      <circle cx="208" cy="568" r="6"/><circle cx="208" cy="568" r="12" fill="none"/>
+      <circle cx="704" cy="568" r="6"/><circle cx="704" cy="568" r="12" fill="none"/>
+    </g>
+    <text x="270" y="588" font-size="12" fill="#526a73">A new accepted motion command is required after a stop.</text>
+  </g>
+</svg>

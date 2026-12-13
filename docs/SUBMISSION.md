@@ -7,14 +7,16 @@ The deadline is **15 December 2026 at 2:00 p.m. EST**, which is **16 December 20
 | Item | Project status and final action |
 | --- | --- |
 | One category | Select **Robotics & Medical** for the simulated mobile robot and its timing and safety checks. |
-| Public open-source repository | The existing GitHub repository is public. Its default branch lacked the root README, license, and QEMU runner at review. Publish the package contents at the repository root and check that the README, detected license, and runner are visible from the public page. Enter that repository URL on Devpost. [Project repository](https://github.com/Mashaim1234/QNXBlackberryHackaton) |
+| Public open-source repository | The repository is public, and `main` has a README and license. The 13 December review found that `qnx-smoke/`, the browser dashboard, the live dashboard capture, the repository component diagram, and the final PDF still needed to be published. Sync the package contents to the repository root, then enter the [GitHub repository](https://github.com/Mashaim1234/QNXBlackberryHackaton) URL on Devpost. |
 | Open-source license | The package includes MIT, with `ChronoGuard X contributors` as the copyright credit. Confirm the team holds the rights and approves that license before publishing. |
 | Working QNX project and instructions | The package includes C++ source, the QNX build, and a QEMU runner. The team previously validated `--verify`, `--ipc-benchmark`, and `--showcase` on QNX 8.0 in QEMU. |
 | Project description | Paste the [Devpost description](DEVPOST.md) into the project form. The [SRS](SRS.md) is a supporting repository document. The public event rules list a project description as the submission item. |
-| Public YouTube demo URL | Record the actual QNX 8.0 run, aim for under three minutes, set the video to Public, and paste its URL in Devpost. Use original footage and narration and any third-party material you have permission to use. |
+| Public YouTube demo URL | [ChronoGuard X demo](https://youtu.be/6MTcuxIlZj0) is publicly playable. YouTube reported a duration of 3:09 at review. Aim for 2:59 or less and keep footage of the actual QNX 8.0 run in the first three minutes. YouTube Studio can trim the existing upload while keeping the URL. [YouTube trim instructions](https://support.google.com/youtube/answer/9057455) |
 | Project form | Complete the required fields in the signed-in form, enter the repository and YouTube links, and submit before the deadline. Check entrant eligibility, including the minimum age of 18 at entry, and the authorized representative if entering as a team. Keep the repository accessible through judging. |
 
 The [official rules](https://qnx.devpost.com/rules) also describe English-language or translation requirements and the optional codelab/tutorial prize. The codelab link is relevant if the team enters that bonus.
+
+Clone with `git clone https://github.com/Mashaim1234/QNXBlackberryHackaton.git`.
 
 ## Suggested video outline
 
