@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="380" viewBox="0 0 920 380" role="img" aria-labelledby="title desc">
+  <title id="title">ChronoGuard X benchmark outcomes</title>
+  <desc id="desc">401 command decisions on QNX 8.0 in QEMU. 101 accepted. 100 replayed, 100 tampered, and 100 expired commands rejected. Final simulated speed 0 millimeters per second.</desc>
+  <rect width="920" height="380" rx="16" fill="#f3f7fb"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#15273b">
+    <text x="36" y="50" font-size="28" font-weight="700">401 command decisions</text>
+    <text x="36" y="79" font-size="16" fill="#425a6d">QNX 8.0 in QEMU</text>
+    <path d="M250 105V295 M383 105V295 M516 105V295 M649 105V295 M782 105V295" fill="none" stroke="#d0dce7"/>
+    <g font-size="16">
+      <text x="36" y="142">Accepted</text>
+      <text x="36" y="187">Replay rejected</text>
+      <text x="36" y="232">Tamper rejected</text>
+      <text x="36" y="277">Expired rejected</text>
+    </g>
+    <rect x="250" y="121" width="537.32" height="29" rx="4" fill="#086757"/>
+    <g fill="#465b7a">
+      <rect x="250" y="166" width="532" height="29" rx="4"/>
+      <rect x="250" y="211" width="532" height="29" rx="4"/>
+      <rect x="250" y="256" width="532" height="29" rx="4"/>
+    </g>
+    <g font-weight="700" font-size="16">
+      <text x="803" y="142">101</text>
+      <text x="798" y="187">100</text>
+      <text x="798" y="232">100</text>
+      <text x="798" y="277">100</text>
+    </g>
+    <g font-size="13" text-anchor="middle" fill="#425a6d">
+      <text x="250" y="317">0</text>
+      <text x="383" y="317">25</text>
+      <text x="516" y="317">50</text>
+      <text x="649" y="317">75</text>
+      <text x="782" y="317">100</text>
+      <text x="516" y="349" font-size="15">Command count</text>
+    </g>
+    <text x="36" y="349" font-size="15" fill="#425a6d">Final simulated speed 0 mm/s</text>
+  </g>
+</svg>
